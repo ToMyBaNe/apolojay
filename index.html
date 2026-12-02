@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7eee8" />
+    <title>I'm Sorry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Gloock&family=Italiana&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <div id="youtubePlayer" aria-hidden="true"></div>
+
+    <main>
+      <section class="hero" id="top">
+        <nav class="nav" aria-label="Main navigation">
+          <button class="nav-mark" type="button" data-scroll="#top" aria-label="Back to top">
+            <span>VANE</span>
+          </button>
+          <button class="music-toggle is-playing" type="button" aria-label="Toggle background sound" aria-pressed="true">
+            <span class="music-bars" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span class="music-label">Sound on</span>
+          </button>
+        </nav>
+
+        <div class="hero-content">
+          <p class="eyebrow reveal">A quiet note for you</p>
+          <h1 class="reveal reveal-delay-1">
+            I’m sorry,<br />
+            <em>my love.</em>
+          </h1>
+          <p class="hero-copy reveal reveal-delay-2">
+            I’ve been thinking about us, about where I fell short,
+            and about how much I never want to lose you.
+          </p>
+          <button class="primary-button reveal reveal-delay-3" type="button" data-scroll="#letter">
+            <span>Read my letter</span>
+            <span class="arrow" aria-hidden="true">↓</span>
+          </button>
+        </div>
+
+        <div class="bloom bloom-one" aria-hidden="true"></div>
+        <div class="bloom bloom-two" aria-hidden="true"></div>
+        <div class="petal petal-one" aria-hidden="true"></div>
+        <div class="petal petal-two" aria-hidden="true"></div>
+      </section>
+
+      <section class="letter-section" id="letter">
+        <div class="letter-heading">
+          <p class="section-number">01 / My Heart</p>
+          <h2>For the hurt I caused</h2>
+        </div>
+
+        <article class="letter-card">
+          <div class="letter-ornament" aria-hidden="true">“</div>
+          <p>
+            I’m sorry for letting you down. I’m sorry for not listening with
+            the care you deserved. You should never have to wonder whether
+            your feelings matter to me.
+          </p>
+          <p>
+            I know I cannot take back what happened, but I can take responsibility,
+            learn from it, and choose to do better with the chance you'll give me.
+          </p>
+          <p class="signature">Always, Tommy</p>
+        </article>
+      </section>
+
+      <section class="promises-section">
+        <div class="section-heading">
+          <p class="section-number">02 / What I Promise</p>
+          <h2>I want to choose<br />us, better.</h2>
+        </div>
+
+        <div class="promise-list">
+          <article class="promise">
+            <span class="promise-number">01</span>
+            <div>
+              <h3>To listen</h3>
+              <p>Without interrupting, defending, or rushing to fix what needs to be heard.</p>
+            </div>
+          </article>
+          <article class="promise">
+            <span class="promise-number">02</span>
+            <div>
+              <h3>To be accountable</h3>
+              <p>To own my mistakes clearly, and let my actions prove that I mean it.</p>
+            </div>
+          </article>
+          <article class="promise">
+            <span class="promise-number">03</span>
+            <div>
+              <h3>To make us a priority</h3>
+              <p>To protect the and work hard for the trust that I need to get from you and to love you with patience, honesty, and care.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="closing-section">
+        <div class="closing-heart" aria-hidden="true">
+          <span>♥</span>
+        </div>
+        <div class="closing-copy">
+          <p>
+            Alam kong natatakot ka, natatakot kang muling magmahal, natatakot na baka masaktan ulit.
+            I can see it in the way you hesitate, in the way you step back when love gets too close.
+            But I hope you allow me to show you that love doesn't always have to hurt.
+          </p>
+          <p>
+            Hayaan mo lang akong manatili sa tabi mo. Hindi ko ipapangako na hindi tayo magtatalo o
+            magkakaroon ng hindi pagkakaintindihan, pero ipapangako kong hinding-hindi kita bibitawan.
+          </p>
+          <p>
+            So let me in, even just a little. Papasukin mo ako sa buhay mo, kahit dahan-dahan,
+            kahit paunti-unti.
+          </p>
+          <p>
+            Pahintulutan mo akong burahin ang lahat ng iyong pangamba at ipakita sa'yo kung paano
+            muling magmahal nang walang takot. Alam kong natatakot ka, pero sana, pahintulutan mo ako.
+          </p>
+        </div>
+        <button class="answer-button" type="button" id="answerButton">
+          <span>Please click this</span>
+          <span aria-hidden="true">→</span>
+        </button>
+        <p class="response-message" id="responseMessage" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <dialog class="love-dialog" id="loveDialog" aria-labelledby="loveDialogTitle">
+      <div class="love-dialog-card">
+        <p class="love-dialog-eyebrow">For you, always</p>
+        <h2 id="loveDialogTitle">PLEASE COME BACK BABA KO, MISS NA MISS NA PO KITA</h2>
+        <div class="love-dialog-actions" id="loveDialogActions">
+          <button class="love-yes" type="button" id="loveYesButton">I love you</button>
+          <button class="love-not-yet" type="button" id="loveNotYetButton">NOT YET</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
