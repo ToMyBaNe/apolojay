@@ -33,6 +33,17 @@ const loveNotYetButton = document.querySelector("#loveNotYetButton");
 
 answerButton.addEventListener("click", () => {
   loveDialog.showModal();
+  requestAnimationFrame(moveNotYetButton);
+});
+
+loveDialog.addEventListener("close", () => {
+  loveNotYetButton.removeAttribute("style");
+});
+
+window.addEventListener("resize", () => {
+  if (loveDialog.open) {
+    requestAnimationFrame(moveNotYetButton);
+  }
 });
 
 loveYesButton.addEventListener("click", () => {
@@ -49,9 +60,53 @@ function moveNotYetButton() {
   const buttonHeight = loveNotYetButton.offsetHeight;
   const maxLeft = Math.max(0, areaWidth - buttonWidth);
   const maxTop = Math.max(0, areaHeight - buttonHeight);
+  const areaRect = loveDialogActions.getBoundingClientRect();
+  const yesRect = loveYesButton.getBoundingClientRect();
+  const yesLeft = yesRect.left - areaRect.left;
+  const yesTop = yesRect.top - areaRect.top;
+  const gap = 16;
 
-  loveNotYetButton.style.left = `${Math.random() * maxLeft}px`;
-  loveNotYetButton.style.top = `${Math.random() * maxTop}px`;
+  const overlapsYes = (left, top) =>
+    left < yesLeft + loveYesButton.offsetWidth + gap &&
+    left + buttonWidth + gap > yesLeft &&
+    top < yesTop + loveYesButton.offsetHeight + gap &&
+    top + buttonHeight + gap > yesTop;
+
+  for (let attempt = 0; attempt < 50; attempt += 1) {
+    const left = Math.random() * maxLeft;
+    const top = Math.random() * maxTop;
+
+    if (!overlapsYes(left, top)) {
+      loveNotYetButton.style.left = `${left}px`;
+      loveNotYetButton.style.top = `${top}px`;
+      return;
+    }
+  }
+
+  const fallbackPositions = [
+    [0, 0],
+    [maxLeft, 0],
+    [0, maxTop],
+    [maxLeft, maxTop]
+  ];
+
+  let safePosition = fallbackPositions.find(([left, top]) => !overlapsYes(left, top));
+
+  if (!safePosition) {
+    for (let top = 0; top <= maxTop && !safePosition; top += 4) {
+      for (let left = 0; left <= maxLeft; left += 4) {
+        if (!overlapsYes(left, top)) {
+          safePosition = [left, top];
+          break;
+        }
+      }
+    }
+  }
+
+  if (safePosition) {
+    loveNotYetButton.style.left = `${safePosition[0]}px`;
+    loveNotYetButton.style.top = `${safePosition[1]}px`;
+  }
 }
 
 loveNotYetButton.addEventListener("pointerenter", moveNotYetButton);
@@ -59,6 +114,10 @@ loveNotYetButton.addEventListener("pointerdown", (event) => {
   event.preventDefault();
   moveNotYetButton();
 });
+loveNotYetButton.addEventListener("touchstart", (event) => {
+  event.preventDefault();
+  moveNotYetButton();
+}, { passive: false });
 loveNotYetButton.addEventListener("click", (event) => {
   event.preventDefault();
   moveNotYetButton();
